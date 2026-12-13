@@ -1,0 +1,2 @@
+07d18e3d9c330641ec4e08dea20ab996608155deec9072f692767de9648177cc  windows/StockRug.exe
+4d591c3d933d0c2f4202fd77c55f374c3ad264fe4903c6a118bb5926aecb9e9a  windows/stockrug-cli.exe
