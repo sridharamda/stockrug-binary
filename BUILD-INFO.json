@@ -1,29 +1,32 @@
 {
   "schema_version": 1,
   "application": "Stock Rug",
-  "version": "0.1.0",
-  "platform": "windows-x86_64",
-  "metadata_created_utc": "2026-12-13T15:29:59.346Z",
-  "source_repository": "https://github.com/sridharamda/stockrug",
-  "source_checkout_commit_observed_at_packaging": "d606b1e6a446ca7063a595fb0422afc7931af654",
+  "project_version_at_packaging": "0.1.0",
+  "metadata_created_utc": "2026-12-13T15:42:02.901Z",
+  "source_checkout_commit_observed_at_packaging": "489c8dee0d404030cf5b0ff6361e65845befa309",
+  "source_checkout_dirty": false,
   "embedded_source_commit": null,
-  "provenance_note": "The existing executables do not embed a build commit. The source commit above is the checkout observed at packaging, not a verified build-to-commit attestation. Timestamps are file metadata; reproducibility was not verified.",
+  "provenance_note": "Checkout information is observed at packaging, not an embedded build attestation. File timestamps are filesystem metadata, not verified compile times. Older platform files may remain from earlier builds; verify each artifact's metadata. Reproducibility was not verified.",
   "binaries": [
     {
       "path": "windows/StockRug.exe",
       "size_bytes": 21460480,
-      "sha256": "07d18e3d9c330641ec4e08dea20ab996608155deec9072f692767de9648177cc",
-      "file_last_write_utc": "2026-12-13T15:15:31Z",
-      "pe_machine": "0x8664",
-      "signature_status": "NotSigned"
+      "sha256": "836421a01a096cb60a03cd6049103bf70e8b9da1b9a7849edc7673cb5bc71242",
+      "file_last_write_utc": "2026-12-13T15:40:35.960Z",
+      "architecture": "x86_64",
+      "signature_status": "NotSigned",
+      "product_version": "0.1.0",
+      "pe_machine": "0x8664"
     },
     {
       "path": "windows/stockrug-cli.exe",
       "size_bytes": 10553856,
       "sha256": "4d591c3d933d0c2f4202fd77c55f374c3ad264fe4903c6a118bb5926aecb9e9a",
-      "file_last_write_utc": "2026-12-13T15:15:57Z",
-      "pe_machine": "0x8664",
-      "signature_status": "NotSigned"
+      "file_last_write_utc": "2026-12-13T15:15:57.265Z",
+      "architecture": "x86_64",
+      "signature_status": "NotSigned",
+      "product_version": null,
+      "pe_machine": "0x8664"
     }
   ]
 }

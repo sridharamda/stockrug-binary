@@ -1,15 +1,18 @@
 # Stock Rug - Binary Releases
 
-Compiled Stock Rug downloads. Source code, build instructions, and issue tracking are in the [source repository](https://github.com/sridharamda/stockrug).
+Compiled Stock Rug downloads and verification information. This repository contains binaries and package documentation only.
+
+Project version at packaging: **0.1.0**. Individual executable versions, when available, are recorded separately in the build metadata.
 
 ## Available downloads
 
 | Platform | Download | Status |
 | --- | --- | --- |
-| Windows x64 | [Desktop app](windows/StockRug.exe), [command-line tool](windows/stockrug-cli.exe) | Available: version 0.1.0, unsigned |
-| macOS | No package available | Placeholder only |
-| Android | No package available | Placeholder only |
-| iOS | No package available | Placeholder only |
+| Windows | [StockRug.exe](windows/StockRug.exe)<br>[stockrug-cli.exe](windows/stockrug-cli.exe) | Available; see build metadata |
+| macOS | No package available | Not yet available |
+| Linux | No package available | Not yet available |
+| Android | No package available | Not yet available |
+| iOS | No package available | Not yet available |
 
 The Windows downloads are standalone executables, not installers. They require Microsoft Edge WebView2 Runtime for the desktop app. Download the actual executable using GitHub's download/raw-file control, not the HTML preview page.
 
@@ -17,9 +20,9 @@ Only Robinhood-style activity exports are supported in this package. Other broke
 
 ## Verify your download
 
-The executables are **not digitally signed**. Review their origin and verify their SHA-256 hashes before running them. Do not disable Windows security protections; run a downloaded program only if you trust its publisher.
+Check each executable's signing status in [BUILD-INFO.json](BUILD-INFO.json). Files marked `NotSigned` are unsigned; `NotCheckedOnThisHost` is not a signature verification. Review their origin and verify their SHA-256 hashes before running them. Do not disable Windows security protections; run a downloaded program only if you trust its publisher.
 
-From the repository or extracted download root:
+For Windows packages, run from the repository or extracted download root:
 
 ```powershell
 Get-FileHash .\windows\StockRug.exe, .\windows\stockrug-cli.exe -Algorithm SHA256
@@ -30,7 +33,7 @@ Compare each computed hash with the matching entry in [SHA256SUMS.txt](SHA256SUM
 
 Checksums verify file integrity, not publisher identity, and do not replace code signing. Obtain the checksum manifest from a trusted copy of this repository.
 
-[BUILD-INFO.json](BUILD-INFO.json) records executable sizes, hashes, architecture, signing status, and file timestamps. Its source checkout commit was observed when packaging; the binaries do not embed a build commit. File timestamps are not cryptographic build provenance or a reproducibility guarantee.
+[BUILD-INFO.json](BUILD-INFO.json) records executable sizes, hashes, architecture, signing status, and file timestamps. Its source checkout commit was observed when packaging; the binaries do not embed a build commit. File timestamps are not cryptographic build provenance or a reproducibility guarantee. Dirty checkout state and unavailable Git information are recorded explicitly.
 
 ## Analysis features
 
@@ -59,7 +62,7 @@ Blank amounts are accepted on supported non-cash events, including stock splits.
 
 Opening cash and positions are assumed to be zero. Incomplete exports can produce incorrect balances; use the reconciliation checks when possible.
 
-## Desktop app
+## Desktop app (Windows package)
 
 1. Verify the download, then open `windows/StockRug.exe`.
 2. Choose **Robinhood** and select or drop an activity export.
@@ -101,7 +104,7 @@ The default CLI output directory is `output/<input filename without extension>`,
 - **Snapshot:** CSV with `Ticker,Shares,CostBasis,Value,AsOf`. Include a `CASH` row; dates must match the analysis date. Equity value is optional; shares and cost basis are required.
 - **Exposure metadata:** CSV with `Fund,Underlying,Sector,Weight,AsOf`. Weights are decimals from 0 to 1 and cannot sum above 1 per source holding. Direct stocks use identical fund/underlying tickers and weight 1. Unknown allocations remain unmapped rather than being guessed.
 
-Reconciliation and sector/ETF look-through require your own supplementary data; they are not automatically downloaded. See the [source README](https://github.com/sridharamda/stockrug#readme) for formats, examples, and detailed assumptions.
+Reconciliation and sector/ETF look-through require your own supplementary data; they are not automatically downloaded. Use the supplementary CSV column names above and inspect the report's analysis-quality checks.
 
 ## Privacy
 
@@ -111,6 +114,6 @@ Exports, cached market data, and output files remain on disk until you remove th
 
 ## License and support
 
-Distributed under the [Apache License, Version 2.0](LICENSE). Third-party components retain their respective licenses; their dependency manifests are in the source repository.
+Distributed under the [Apache License, Version 2.0](LICENSE). Third-party components retain their respective licenses.
 
-Report issues in [Stock Rug's source repository](https://github.com/sridharamda/stockrug/issues). Include the version, platform, steps, and error text, but do not attach private brokerage exports or credentials.
+Report issues through the Issues tab of this binary repository. Include the version, platform, steps, and error text, but do not attach private brokerage exports or credentials.
