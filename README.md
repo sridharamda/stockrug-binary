@@ -11,12 +11,44 @@ Project version at packaging: **0.1.0**. Individual executable versions, when av
 | Windows | [StockRug.exe](windows/StockRug.exe)<br>[stockrug-cli.exe](windows/stockrug-cli.exe) | Available; see build metadata |
 | macOS | No package available | Not yet available |
 | Linux | No package available | Not yet available |
-| Android | No package available | Not yet available |
+| Android | [app-arm64-release.apk](android/app-arm64-release.apk) | Available (ARM64 signed APK) |
 | iOS | No package available | Not yet available |
 
 The Windows downloads are standalone executables, not installers. They require Microsoft Edge WebView2 Runtime for the desktop app. Download the actual executable using GitHub's download/raw-file control, not the HTML preview page.
 
 Only Robinhood-style activity exports are supported in this package. Other brokerage integrations are not available.
+
+## How to install
+
+### Windows (`StockRug.exe` & `stockrug-cli.exe`)
+1. Download [`windows/StockRug.exe`](windows/StockRug.exe) (desktop app) and/or [`windows/stockrug-cli.exe`](windows/stockrug-cli.exe) (CLI) using GitHub's **Raw** / **Download** button.
+2. No installer or Rust/Python runtime is needed — run `StockRug.exe` directly *(Windows 11 includes Edge WebView2; Windows 10 requires Microsoft Edge WebView2 Runtime)*.
+3. If Windows SmartScreen warns about an unrecognized publisher, verify the SHA-256 hash below first, then click **More info → Run anyway** only if you trust the download.
+
+### Android (`app-arm64-release.apk`)
+- **Option 1 — Install directly on your phone:**
+  1. Download [`android/app-arm64-release.apk`](android/app-arm64-release.apk) on your Android device.
+  2. Tap the `.apk` file in your **Downloads / Files** app.
+  3. If prompted, enable **Allow from this source** (*Install unknown apps*), then tap **Install**.
+- **Option 2 — Install from a computer via USB (`adb`):**
+  1. On your phone, enable **Developer options** (*Settings → About phone → tap Build number 7 times*), then turn on **USB debugging** (*Settings → System → Developer options*).
+  2. Connect your phone via a data USB cable and tap **Allow** on the *"Allow USB debugging?"* prompt.
+  3. Run from the repository root:
+     ```powershell
+     adb install -r .\android\app-arm64-release.apk
+     ```
+
+### macOS & iOS *(when added)*
+- **macOS (`.dmg` / CLI):**
+  1. Open the `.dmg` and drag **Stock Rug.app** into **Applications**.
+  2. Because the build is not Apple Developer ID notarized, macOS Gatekeeper may show *"unidentified developer"* / *"Apple could not verify..."*. To allow it after verifying the download:
+     - **Via System Settings:** Try opening **Stock Rug** once, click **Done**, then go to **System Settings → Privacy & Security → Security** and click **Open Anyway**.
+     - **Via Terminal (works on all macOS versions, including Sequoia):**
+       ```bash
+       xattr -cr "/Applications/Stock Rug.app"
+       ```
+       *(For the CLI binary: `chmod +x ./stockrug-cli-macos-universal && xattr -cr ./stockrug-cli-macos-universal`)*
+- **iOS (`.ipa`):** Install via TestFlight, Apple Configurator, or a sideloading tool matching your signing profile.
 
 ## Verify your download
 
