@@ -90,7 +90,31 @@ Results depend on input completeness, pricing coverage, and model assumptions. D
 
 ## Prepare your Robinhood activity export
 
-Download a complete account activity CSV from Robinhood's reporting area. Menu names may vary. Use the CSV directly, or save it as Excel without changing column names. Supported formats are `.csv`, `.xlsx`, `.xlsm`, and `.xls`.
+### Generate and download the CSV
+
+In the Robinhood US app or website:
+
+1. Open **Account**. In the mobile app, open **Menu** (three bars); on the website, skip this step.
+2. Navigate to **Reports and statements > Reports**.
+3. Choose **Generate new report**.
+4. Select the account and date range, then generate the report.
+5. When Robinhood notifies you that it is ready, return to **Reports** and download the **CSV**. Robinhood says this usually takes about two hours, but can take up to 24 hours.
+
+Official instructions: [Robinhood: Finding your reports and statements](https://robinhood.com/us/en/support/articles/reports-and-statements/).
+
+Choose an **account activity report**, not a monthly PDF statement, tax document, or screenshot. Robinhood's US activity reports exclude crypto, futures, and spending-account activity.
+
+### Choose the right history for StockRug
+
+- Export the account's full available history, starting before its first deposit or position, through your intended analysis date. A report containing only recent trades can omit the original purchases behind current holdings.
+- Analyze accounts separately. Do not combine accounts or overlapping exports: duplicate transactions can distort holdings, cash, and profit.
+- If earlier history is unavailable or holdings were transferred in without complete acquisition records, review **Data checks** and reconciliation before relying on balances or cost basis.
+
+### Open the file in StockRug
+
+Save the downloaded CSV somewhere accessible, such as **Downloads**. In StockRug, select **Robinhood**, choose the activity file, and generate the report. On Android, use the file picker to select the downloaded CSV.
+
+Use the original CSV directly; no Robinhood password or API key is needed in StockRug. Do not rename columns or remove transaction rows. You can also save it as Excel without changing column names. Supported formats are `.csv`, `.xlsx`, `.xlsm`, and `.xls`.
 
 Required columns:
 
