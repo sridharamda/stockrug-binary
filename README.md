@@ -11,8 +11,8 @@ Project version at packaging: **0.1.0**. Individual executable versions, when av
 | Windows | [StockRug-0.1.0-windows-x64.exe](windows/StockRug-0.1.0-windows-x64.exe)<br>[stockrug-cli-0.1.0-windows-x64.exe](windows/stockrug-cli-0.1.0-windows-x64.exe) | Available; see build metadata |
 | macOS | [StockRug-0.1.0-macos-universal.dmg](macos/StockRug-0.1.0-macos-universal.dmg)<br>[stockrug-cli-0.1.0-macos-universal](macos/stockrug-cli-0.1.0-macos-universal) | Available; universal build for Intel and Apple Silicon |
 | Linux | No package available | Not yet available |
-| Android | [StockRug-0.1.0.apk](android/StockRug-0.1.0.apk) | Release APK from GitHub Actions; Android 15 or newer |
-| iOS | [libstockrug_lib.a](ios/libstockrug_lib.a) | Simulator core only; not an installable iPhone app |
+| Android | [StockRug-0.1.0.apk](android/StockRug-0.1.0.apk) | Release APK from GitHub Actions |
+| iOS | [StockRug-0.1.0-ios-simulator-core.a](ios/StockRug-0.1.0-ios-simulator-core.a) | Simulator core only; not an installable iPhone app |
 
 The Windows downloads are standalone executables, not installers. They require Microsoft Edge WebView2 Runtime for the desktop app. Download the actual executable using GitHub's download/raw-file control, not the HTML preview page.
 

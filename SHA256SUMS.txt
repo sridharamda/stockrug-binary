@@ -1,5 +1,5 @@
 0fc36378679c793efb8b2e8acfd091f310211abeae471c7eacefbf9f9a0b74bd  android/StockRug-0.1.0.apk
-202e59f6ca722a55f837514e29265bacdaded7ee66796b0f59241704a5c15962  ios/libstockrug_lib.a
+eea008e2e02634d208978cb4ece68825f9fcc5e0f368773e974fbb0cb6d8ea21  ios/StockRug-0.1.0-ios-simulator-core.a
 d3f569b7e80379b54c8a4f8eebe43c6a77a495d466a30960cee0849cb3717e47  macos/Stock Rug_0.1.0_universal.dmg
 a771923fd5aada2cc541c708b9f88d7d0f0d57a757cc5b844bc5dfd9e27e54b9  macos/StockRug-0.1.0-macos-universal.dmg
 4055388d0f3de71153c2f978fdd7f0737f5034bca09e756a71064682c526c514  macos/stockrug-cli-0.1.0-macos-universal

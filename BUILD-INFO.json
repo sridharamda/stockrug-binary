@@ -18,9 +18,9 @@
                          "product_version":  null
                      },
                      {
-                         "path":  "ios/libstockrug_lib.a",
+                         "path":  "ios/StockRug-0.1.0-ios-simulator-core.a",
                          "size_bytes":  89634560,
-                         "sha256":  "202e59f6ca722a55f837514e29265bacdaded7ee66796b0f59241704a5c15962",
+                         "sha256":  "eea008e2e02634d208978cb4ece68825f9fcc5e0f368773e974fbb0cb6d8ea21",
                          "file_last_write_utc":  "2026-12-13T16:42:26.8325356Z",
                          "architecture":  null,
                          "signature_status":  "NotCheckedOnThisHost",
