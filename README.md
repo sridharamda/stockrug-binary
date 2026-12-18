@@ -8,11 +8,11 @@ Project version at packaging: **0.1.0**. Individual executable versions, when av
 
 | Platform | Download | Status |
 | --- | --- | --- |
-| Windows | [StockRug.exe](windows/StockRug.exe)<br>[stockrug-cli.exe](windows/stockrug-cli.exe) | Available; see build metadata |
-| macOS | No package available | Not yet available |
+| Windows | [StockRug-0.1.0-windows-x64.exe](windows/StockRug-0.1.0-windows-x64.exe)<br>[stockrug-cli-0.1.0-windows-x64.exe](windows/stockrug-cli-0.1.0-windows-x64.exe) | Available; see build metadata |
+| macOS | [Stock Rug_0.1.0_universal.dmg](macos/Stock%20Rug_0.1.0_universal.dmg)<br>[stockrug-cli-macos-universal](macos/stockrug-cli-macos-universal) | Available DMG and CLI; signatures not verified here |
 | Linux | No package available | Not yet available |
-| Android | [app-arm64-release.apk](android/app-arm64-release.apk) | Available (ARM64 signed APK) |
-| iOS | No package available | Not yet available |
+| Android | [app-arm64-release.apk](android/app-arm64-release.apk) | Available; Android signature not checked in this documentation refresh |
+| iOS | [libstockrug_lib.a](ios/libstockrug_lib.a) | Simulator core only; not an installable iPhone app |
 
 The Windows downloads are standalone executables, not installers. They require Microsoft Edge WebView2 Runtime for the desktop app. Download the actual executable using GitHub's download/raw-file control, not the HTML preview page.
 
@@ -20,9 +20,9 @@ Only Robinhood-style activity exports are supported in this package. Other broke
 
 ## How to install
 
-### Windows (`StockRug.exe` & `stockrug-cli.exe`)
-1. Download [`windows/StockRug.exe`](windows/StockRug.exe) (desktop app) and/or [`windows/stockrug-cli.exe`](windows/stockrug-cli.exe) (CLI) using GitHub's **Raw** / **Download** button.
-2. No installer or Rust/Python runtime is needed — run `StockRug.exe` directly *(Windows 11 includes Edge WebView2; Windows 10 requires Microsoft Edge WebView2 Runtime)*.
+### Windows (desktop app and CLI)
+1. Download [`windows/StockRug-0.1.0-windows-x64.exe`](windows/StockRug-0.1.0-windows-x64.exe) (desktop app) and/or [`windows/stockrug-cli-0.1.0-windows-x64.exe`](windows/stockrug-cli-0.1.0-windows-x64.exe) (CLI) using GitHub's **Raw** / **Download** button.
+2. No installer or Rust/Python runtime is needed — run the versioned desktop EXE directly *(Windows 11 includes Edge WebView2; Windows 10 requires Microsoft Edge WebView2 Runtime)*.
 3. If Windows SmartScreen warns about an unrecognized publisher, verify the SHA-256 hash below first, then click **More info → Run anyway** only if you trust the download.
 
 ### Android (`app-arm64-release.apk`)
@@ -38,7 +38,7 @@ Only Robinhood-style activity exports are supported in this package. Other broke
      adb install -r .\android\app-arm64-release.apk
      ```
 
-### macOS & iOS *(when added)*
+### macOS and iOS
 - **macOS (`.dmg` / CLI):**
   1. Open the `.dmg` and drag **Stock Rug.app** into **Applications**.
   2. Because the build is not Apple Developer ID notarized, macOS Gatekeeper may show *"unidentified developer"* / *"Apple could not verify..."*. To allow it after verifying the download:
@@ -47,8 +47,8 @@ Only Robinhood-style activity exports are supported in this package. Other broke
        ```bash
        xattr -cr "/Applications/Stock Rug.app"
        ```
-       *(For the CLI binary: `chmod +x ./stockrug-cli-macos-universal && xattr -cr ./stockrug-cli-macos-universal`)*
-- **iOS (`.ipa`):** Install via TestFlight, Apple Configurator, or a sideloading tool matching your signing profile.
+       *(Use the actual versioned CLI filename from the download table.)*
+- **iOS (`.ipa`):** Device IPAs require a valid signing certificate and matching provisioning profile; ad-hoc builds are limited to registered devices. A simulator-core `.a` file is not an installable app. TestFlight/App Store upload is not configured by the source workflows.
 
 ## Verify your download
 
@@ -57,7 +57,7 @@ Check each executable's signing status in [BUILD-INFO.json](BUILD-INFO.json). Fi
 For Windows packages, run from the repository or extracted download root:
 
 ```powershell
-Get-FileHash .\windows\StockRug.exe, .\windows\stockrug-cli.exe -Algorithm SHA256
+Get-FileHash .\windows\StockRug-0.1.0-windows-x64.exe, .\windows\stockrug-cli-0.1.0-windows-x64.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -96,16 +96,16 @@ Opening cash and positions are assumed to be zero. Incomplete exports can produc
 
 ## Desktop app (Windows package)
 
-1. Verify the download, then open `windows/StockRug.exe`.
+1. Verify the download, then open [StockRug-0.1.0-windows-x64.exe](windows/StockRug-0.1.0-windows-x64.exe).
 2. Choose **Robinhood** and select or drop an activity export.
 3. Confirm the output folder; on desktop it normally defaults to a folder beside the selected activity file.
 4. Set the target, simulation paths, risk-free rate, analysis date, horizon, cash inclusion, and loss/drawdown threshold as needed.
 5. Use **Optional history, reconciliation, and exposure data** for local supplementary files.
-6. Select **Generate report**. Check **Analysis quality & assumptions** before interpreting results, then explore or export the report.
+6. Select **Generate report** and follow the live stages and elapsed time. Check **Data checks** before interpreting results. Use **Export report** for Excel, Web report, or Markdown; **New analysis** returns to setup. The sun/moon icon toggles dark mode. Hover, focus, or tap a ? for metric explanations.
 
 The default simulation uses 10,000 paths and a 42-calendar-day horizon. Simulated dates count weekdays, not exchange holidays. Reported sampling intervals do not include market-model uncertainty.
 
-**Offline mode** disables Yahoo Finance requests. It does not automatically restore prices or history from the online cache. Supply local prices/history for valuation-dependent analysis; otherwise unavailable metrics remain unavailable. **Skip AI analysis** skips risk analytics, Monte Carlo, and ML forecasts.
+The desktop app automatically enables Yahoo fetching and risk/simulation/forecast analysis; it no longer has Offline mode or Skip AI checkboxes. The CLI retains `--offline` and `--no-ai`. Offline valuation analysis needs supplied prices/history; cached Yahoo exposure metadata may still be used. Missing data does not mean zero risk.
 
 ## Command-line tool
 
@@ -113,16 +113,16 @@ Run from the download root:
 
 ```powershell
 # Online quotes and historical analysis
-.\windows\stockrug-cli.exe "C:\path\to\activity.csv" --out "C:\path\to\reports"
+.\windows\stockrug-cli-0.1.0-windows-x64.exe "C:\path\to\activity.csv" --out "C:\path\to\reports"
 
 # Offline accounting-only run
-.\windows\stockrug-cli.exe "C:\path\to\activity.csv" --offline --no-ai --out "C:\path\to\reports"
+.\windows\stockrug-cli-0.1.0-windows-x64.exe "C:\path\to\activity.csv" --offline --no-ai --out "C:\path\to\reports"
 
 # Offline analysis with explicitly supplied daily history
-.\windows\stockrug-cli.exe "C:\path\to\activity.csv" --offline --history "C:\path\to\history.csv" --out "C:\path\to\reports"
+.\windows\stockrug-cli-0.1.0-windows-x64.exe "C:\path\to\activity.csv" --offline --history "C:\path\to\history.csv" --out "C:\path\to\reports"
 
 # Inspect all supported options
-.\windows\stockrug-cli.exe --help
+.\windows\stockrug-cli-0.1.0-windows-x64.exe --help
 ```
 
 Options include `--sheet`, `--prices`, `--history`, `--save-history`, `--target`, `--date`, `--sims`, `--rf`, `--as-of`, `--include-cash`, `--loss-limit`, `--snapshot`, and `--exposures`.
@@ -136,7 +136,7 @@ The default CLI output directory is `output/<input filename without extension>`,
 - **Snapshot:** CSV with `Ticker,Shares,CostBasis,Value,AsOf`. Include a `CASH` row; dates must match the analysis date. Equity value is optional; shares and cost basis are required.
 - **Exposure metadata:** CSV with `Fund,Underlying,Sector,Weight,AsOf`. Weights are decimals from 0 to 1 and cannot sum above 1 per source holding. Direct stocks use identical fund/underlying tickers and weight 1. Unknown allocations remain unmapped rather than being guessed.
 
-Reconciliation and sector/ETF look-through require your own supplementary data; they are not automatically downloaded. Use the supplementary CSV column names above and inspect the report's analysis-quality checks.
+Stock sectors and ETF sector allocations/top holdings are fetched automatically from Yahoo Finance when available. Company-holdings coverage can be partial even when sector allocations are known; missing exposure stays unknown. Metadata is cached for seven days, with stale-cache fallback labeled. Retrieval dates are not holdings dates; historical reports exclude cache entries fetched after the analysis date. The exposure CSV is an optional override, not required. Brokerage reconciliation still needs your personal snapshot: Yahoo does not know your account balances. Without a snapshot, Not reconciled is informational, not an analysis failure.
 
 ## Privacy
 

@@ -1,32 +1,68 @@
 {
-  "schema_version": 1,
-  "application": "Stock Rug",
-  "project_version_at_packaging": "0.1.0",
-  "metadata_created_utc": "2026-12-13T15:42:02.901Z",
-  "source_checkout_commit_observed_at_packaging": "489c8dee0d404030cf5b0ff6361e65845befa309",
-  "source_checkout_dirty": false,
-  "embedded_source_commit": null,
-  "provenance_note": "Checkout information is observed at packaging, not an embedded build attestation. File timestamps are filesystem metadata, not verified compile times. Older platform files may remain from earlier builds; verify each artifact's metadata. Reproducibility was not verified.",
-  "binaries": [
-    {
-      "path": "windows/StockRug.exe",
-      "size_bytes": 21460480,
-      "sha256": "836421a01a096cb60a03cd6049103bf70e8b9da1b9a7849edc7673cb5bc71242",
-      "file_last_write_utc": "2026-12-13T15:40:35.960Z",
-      "architecture": "x86_64",
-      "signature_status": "NotSigned",
-      "product_version": "0.1.0",
-      "pe_machine": "0x8664"
-    },
-    {
-      "path": "windows/stockrug-cli.exe",
-      "size_bytes": 10553856,
-      "sha256": "4d591c3d933d0c2f4202fd77c55f374c3ad264fe4903c6a118bb5926aecb9e9a",
-      "file_last_write_utc": "2026-12-13T15:15:57.265Z",
-      "architecture": "x86_64",
-      "signature_status": "NotSigned",
-      "product_version": null,
-      "pe_machine": "0x8664"
-    }
-  ]
+    "schema_version":  1,
+    "application":  "Stock Rug",
+    "project_version_at_packaging":  "0.1.0",
+    "metadata_created_utc":  "2026-12-18T15:14:52.6885859Z",
+    "source_checkout_commit_observed_at_packaging":  null,
+    "source_checkout_dirty":  null,
+    "embedded_source_commit":  null,
+    "provenance_note":  "Verification records refreshed from files currently in this binary repository. No source commit or reproducibility is attested. File timestamps are filesystem metadata. Android/Apple signatures were not checked; individual files may come from different builds.",
+    "binaries":  [
+                     {
+                         "path":  "android/app-arm64-release.apk",
+                         "size_bytes":  25193793,
+                         "sha256":  "e43e7e2ce77a5471977fa0da6020eb84d7a1f294f03bca90e7b2534d3fadd605",
+                         "file_last_write_utc":  "2026-12-13T17:42:25.0000000Z",
+                         "architecture":  null,
+                         "signature_status":  "NotCheckedOnThisHost",
+                         "product_version":  null
+                     },
+                     {
+                         "path":  "ios/libstockrug_lib.a",
+                         "size_bytes":  89634560,
+                         "sha256":  "202e59f6ca722a55f837514e29265bacdaded7ee66796b0f59241704a5c15962",
+                         "file_last_write_utc":  "2026-12-13T16:42:26.8325356Z",
+                         "architecture":  null,
+                         "signature_status":  "NotCheckedOnThisHost",
+                         "product_version":  null
+                     },
+                     {
+                         "path":  "macos/Stock Rug_0.1.0_universal.dmg",
+                         "size_bytes":  15009435,
+                         "sha256":  "d3f569b7e80379b54c8a4f8eebe43c6a77a495d466a30960cee0849cb3717e47",
+                         "file_last_write_utc":  "2026-12-13T16:40:31.6633636Z",
+                         "architecture":  null,
+                         "signature_status":  "NotCheckedOnThisHost",
+                         "product_version":  null
+                     },
+                     {
+                         "path":  "macos/stockrug-cli-macos-universal",
+                         "size_bytes":  22820352,
+                         "sha256":  "481104d61e6b6d098714b11933fb547bc5e66d868c2c5393753bfd1ac9cb7201",
+                         "file_last_write_utc":  "2026-12-13T16:41:05.2939744Z",
+                         "architecture":  null,
+                         "signature_status":  "NotCheckedOnThisHost",
+                         "product_version":  null
+                     },
+                     {
+                         "path":  "windows/StockRug-0.1.0-windows-x64.exe",
+                         "size_bytes":  21640192,
+                         "sha256":  "ff6aab7482e3cff9fe28f42ccf5560ebe7d07701c60a44a1050622ca50e08ed7",
+                         "file_last_write_utc":  "2026-12-18T15:14:22.197Z",
+                         "architecture":  "x86_64",
+                         "signature_status":  "NotSigned",
+                         "product_version":  "0.1.0",
+                         "pe_machine":  "0x8664"
+                     },
+                     {
+                         "path":  "windows/stockrug-cli-0.1.0-windows-x64.exe",
+                         "size_bytes":  10719744,
+                         "sha256":  "1abe0b215e57b20b0d9520965c4be2c92de4ded37a7d7245db3a6bf475bc8f54",
+                         "file_last_write_utc":  "2026-12-18T15:07:24.580Z",
+                         "architecture":  "x86_64",
+                         "signature_status":  "NotSigned",
+                         "product_version":  null,
+                         "pe_machine":  "0x8664"
+                     }
+                 ]
 }
