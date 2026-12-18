@@ -2,17 +2,17 @@
     "schema_version":  1,
     "application":  "Stock Rug",
     "project_version_at_packaging":  "0.1.0",
-    "metadata_created_utc":  "2026-12-18T15:14:52.6885859Z",
+    "metadata_created_utc":  "2026-12-18T15:41:23.1052289Z",
     "source_checkout_commit_observed_at_packaging":  null,
     "source_checkout_dirty":  null,
     "embedded_source_commit":  null,
     "provenance_note":  "Verification records refreshed from files currently in this binary repository. No source commit or reproducibility is attested. File timestamps are filesystem metadata. Android/Apple signatures were not checked; individual files may come from different builds.",
     "binaries":  [
                      {
-                         "path":  "android/app-arm64-release.apk",
-                         "size_bytes":  25193793,
-                         "sha256":  "e43e7e2ce77a5471977fa0da6020eb84d7a1f294f03bca90e7b2534d3fadd605",
-                         "file_last_write_utc":  "2026-12-13T17:42:25.0000000Z",
+                         "path":  "android/StockRug-0.1.0.apk",
+                         "size_bytes":  90818766,
+                         "sha256":  "0fc36378679c793efb8b2e8acfd091f310211abeae471c7eacefbf9f9a0b74bd",
+                         "file_last_write_utc":  "2026-12-18T15:38:01.3100974Z",
                          "architecture":  null,
                          "signature_status":  "NotCheckedOnThisHost",
                          "product_version":  null
@@ -31,6 +31,24 @@
                          "size_bytes":  15009435,
                          "sha256":  "d3f569b7e80379b54c8a4f8eebe43c6a77a495d466a30960cee0849cb3717e47",
                          "file_last_write_utc":  "2026-12-13T16:40:31.6633636Z",
+                         "architecture":  null,
+                         "signature_status":  "NotCheckedOnThisHost",
+                         "product_version":  null
+                     },
+                     {
+                         "path":  "macos/StockRug-0.1.0-macos-universal.dmg",
+                         "size_bytes":  15128566,
+                         "sha256":  "a771923fd5aada2cc541c708b9f88d7d0f0d57a757cc5b844bc5dfd9e27e54b9",
+                         "file_last_write_utc":  "2026-12-18T15:38:01.3635909Z",
+                         "architecture":  null,
+                         "signature_status":  "NotCheckedOnThisHost",
+                         "product_version":  null
+                     },
+                     {
+                         "path":  "macos/stockrug-cli-0.1.0-macos-universal",
+                         "size_bytes":  23118720,
+                         "sha256":  "4055388d0f3de71153c2f978fdd7f0737f5034bca09e756a71064682c526c514",
+                         "file_last_write_utc":  "2026-12-18T15:38:01.5137609Z",
                          "architecture":  null,
                          "signature_status":  "NotCheckedOnThisHost",
                          "product_version":  null
