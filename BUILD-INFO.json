@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "application": "Stock Rug",
-  "project_version_at_packaging": "0.1.0",
-  "metadata_created_utc": "2026-12-21T14:12:52.103Z",
-  "source_checkout_commit_observed_at_packaging": "89fdd1f34afd98a2596acc821620f3897fa0ded4",
+  "project_version_at_packaging": "0.2.0",
+  "metadata_created_utc": "2026-12-22T15:49:46.044Z",
+  "source_checkout_commit_observed_at_packaging": "36ab204d28b7aaff37c0d5c003a1e9f28c9dc4a4",
   "source_checkout_dirty": false,
   "embedded_source_commit": null,
   "provenance_note": "Checkout information is observed at packaging, not an embedded build attestation. File timestamps are filesystem metadata, not verified compile times. Older platform files may remain from earlier builds; verify each artifact's metadata. Reproducibility was not verified.",
@@ -28,10 +28,30 @@
       "pe_machine": "0x8664"
     },
     {
+      "path": "windows/StockRug-0.2.0-windows-x64.exe",
+      "size_bytes": 21892096,
+      "sha256": "733398745c5abe25521c750806a5ecb0d946e3339b63084f22a5d0e79df416ed",
+      "file_last_write_utc": "2026-12-22T15:49:07.820Z",
+      "architecture": "x86_64",
+      "signature_status": "NotSigned",
+      "product_version": "0.2.0",
+      "pe_machine": "0x8664"
+    },
+    {
       "path": "windows/stockrug-cli-0.1.0-windows-x64.exe",
       "size_bytes": 10825728,
       "sha256": "9dcc4b982aa2ca302622d07f6a6c12322b5da3905655b7f53345ee7e1391c9ec",
       "file_last_write_utc": "2026-12-21T14:12:46.018Z",
+      "architecture": "x86_64",
+      "signature_status": "NotSigned",
+      "product_version": null,
+      "pe_machine": "0x8664"
+    },
+    {
+      "path": "windows/stockrug-cli-0.2.0-windows-x64.exe",
+      "size_bytes": 10870784,
+      "sha256": "f987a7f187ef9e31f2c39fcce5334513eb538d750b6bde8c91d76f3908072694",
+      "file_last_write_utc": "2026-12-22T15:49:42.161Z",
       "architecture": "x86_64",
       "signature_status": "NotSigned",
       "product_version": null,
