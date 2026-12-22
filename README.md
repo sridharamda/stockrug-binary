@@ -2,16 +2,16 @@
 
 Compiled Stock Rug downloads and verification information. This repository contains binaries and package documentation only.
 
-Project version at packaging: **0.1.0**. Individual executable versions, when available, are recorded separately in the build metadata.
+Project version at packaging: **0.2.0**. Individual executable versions, when available, are recorded separately in the build metadata.
 
 ## Available downloads
 
 | Platform | Download | Status |
 | --- | --- | --- |
-| Windows | [StockRug-0.1.0-windows-x64.exe](windows/StockRug-0.1.0-windows-x64.exe)<br>[stockrug-cli-0.1.0-windows-x64.exe](windows/stockrug-cli-0.1.0-windows-x64.exe) | Available; see build metadata |
-| macOS | [StockRug-0.1.0-macos-universal.dmg](macos/StockRug-0.1.0-macos-universal.dmg)<br>[stockrug-cli-0.1.0-macos-universal](macos/stockrug-cli-0.1.0-macos-universal) | Available; universal build for Intel and Apple Silicon |
+| Windows | [StockRug-0.2.0-windows-x64.exe](windows/StockRug-0.2.0-windows-x64.exe)<br>[stockrug-cli-0.2.0-windows-x64.exe](windows/stockrug-cli-0.2.0-windows-x64.exe) | Available; see build metadata |
+| macOS | [StockRug-0.2.0-macos-universal.dmg](macos/StockRug-0.2.0-macos-universal.dmg)<br>[stockrug-cli-0.2.0-macos-universal](macos/stockrug-cli-0.2.0-macos-universal) | Available; universal build for Intel and Apple Silicon |
 | Linux | No package available | Not yet available |
-| Android | [StockRug-0.1.0.apk](android/StockRug-0.1.0.apk) | Release APK from GitHub Actions |
+| Android | [StockRug-0.2.0.apk](android/StockRug-0.2.0.apk) | Release APK from GitHub Actions |
 | iOS | [StockRug-0.1.0-ios-simulator-core.a](ios/StockRug-0.1.0-ios-simulator-core.a) | Simulator core only; not an installable iPhone app |
 
 The Windows downloads are standalone executables, not installers. They require Microsoft Edge WebView2 Runtime for the desktop app. Download the actual executable using GitHub's download/raw-file control, not the HTML preview page.
@@ -21,13 +21,13 @@ Only Robinhood-style activity exports are supported in this package. Other broke
 ## How to install
 
 ### Windows (desktop app and CLI)
-1. Download [`windows/StockRug-0.1.0-windows-x64.exe`](windows/StockRug-0.1.0-windows-x64.exe) (desktop app) and/or [`windows/stockrug-cli-0.1.0-windows-x64.exe`](windows/stockrug-cli-0.1.0-windows-x64.exe) (CLI) using GitHub's **Raw** / **Download** button.
+1. Download [`windows/StockRug-0.2.0-windows-x64.exe`](windows/StockRug-0.2.0-windows-x64.exe) (desktop app) and/or [`windows/stockrug-cli-0.2.0-windows-x64.exe`](windows/stockrug-cli-0.2.0-windows-x64.exe) (CLI) using GitHub's **Raw** / **Download** button.
 2. No installer or Rust/Python runtime is needed — run the versioned desktop EXE directly *(Windows 11 includes Edge WebView2; Windows 10 requires Microsoft Edge WebView2 Runtime)*.
 3. If Windows SmartScreen warns about an unrecognized publisher, verify the SHA-256 hash below first, then click **More info → Run anyway** only if you trust the download.
 
-### Android (`StockRug-0.1.0.apk`)
+### Android (`StockRug-0.2.0.apk`)
 - **Option 1 — Install directly on your phone:**
-  1. Download [StockRug-0.1.0.apk](android/StockRug-0.1.0.apk) on your Android device.
+  1. Download [StockRug-0.2.0.apk](android/StockRug-0.2.0.apk) on your Android device.
   2. Tap the `.apk` file in your **Downloads / Files** app.
   3. If prompted, enable **Allow from this source** (*Install unknown apps*), then tap **Install**.
 - **Option 2 — Install from a computer via USB (`adb`):**
@@ -35,12 +35,12 @@ Only Robinhood-style activity exports are supported in this package. Other broke
   2. Connect your phone via a data USB cable and tap **Allow** on the *"Allow USB debugging?"* prompt.
   3. Run from the repository root:
      ```powershell
-     adb install -r .\android\StockRug-0.1.0.apk
+     adb install -r .\android\StockRug-0.2.0.apk
      ```
 
 ### macOS and iOS
 - **macOS desktop app (Intel and Apple Silicon):**
-  1. Download [StockRug-0.1.0-macos-universal.dmg](macos/StockRug-0.1.0-macos-universal.dmg), open it, and drag **Stock Rug.app** into **Applications**.
+  1. Download [StockRug-0.2.0-macos-universal.dmg](macos/StockRug-0.2.0-macos-universal.dmg), open it, and drag **Stock Rug.app** into **Applications**.
   2. Because the build is not Apple Developer ID notarized, macOS Gatekeeper may show *"unidentified developer"* / *"Apple could not verify..."*. To allow it after verifying the download:
      - **Via System Settings:** Try opening **Stock Rug** once, click **Done**, then go to **System Settings → Privacy & Security → Security** and click **Open Anyway**.
      - **Via Terminal (works on all macOS versions, including Sequoia):**
@@ -48,11 +48,11 @@ Only Robinhood-style activity exports are supported in this package. Other broke
        xattr -cr "/Applications/Stock Rug.app"
        ```
        Signing/notarization has not been verified as part of this documentation update.
-- **macOS CLI:** Download [stockrug-cli-0.1.0-macos-universal](macos/stockrug-cli-0.1.0-macos-universal), then run from the download directory:
+- **macOS CLI:** Download [stockrug-cli-0.2.0-macos-universal](macos/stockrug-cli-0.2.0-macos-universal), then run from the download directory:
   ```bash
-  chmod +x ./stockrug-cli-0.1.0-macos-universal
-  ./stockrug-cli-0.1.0-macos-universal --help
-  ./stockrug-cli-0.1.0-macos-universal "/path/to/activity.csv" --out "./reports"
+  chmod +x ./stockrug-cli-0.2.0-macos-universal
+  ./stockrug-cli-0.2.0-macos-universal --help
+  ./stockrug-cli-0.2.0-macos-universal "/path/to/activity.csv" --out "./reports"
   ```
 - **iOS (`.ipa`):** Device IPAs require a valid signing certificate and matching provisioning profile; ad-hoc builds are limited to registered devices. A simulator-core `.a` file is not an installable app. TestFlight/App Store upload is not configured by the source workflows.
 
@@ -65,7 +65,7 @@ Check each executable's signing status in [BUILD-INFO.json](BUILD-INFO.json). Fi
 For Windows packages, run from the repository or extracted download root:
 
 ```powershell
-Get-FileHash .\windows\StockRug-0.1.0-windows-x64.exe, .\windows\stockrug-cli-0.1.0-windows-x64.exe -Algorithm SHA256
+Get-FileHash .\windows\StockRug-0.2.0-windows-x64.exe, .\windows\stockrug-cli-0.2.0-windows-x64.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -128,7 +128,7 @@ Opening cash and positions are assumed to be zero. Incomplete exports can produc
 
 ## Desktop app (Windows package)
 
-1. Verify the download, then open [StockRug-0.1.0-windows-x64.exe](windows/StockRug-0.1.0-windows-x64.exe).
+1. Verify the download, then open [StockRug-0.2.0-windows-x64.exe](windows/StockRug-0.2.0-windows-x64.exe).
 2. Choose **Robinhood** and select or drop an activity export.
 3. Confirm the output folder; on desktop it normally defaults to a folder beside the selected activity file.
 4. Set the target, simulation paths, risk-free rate, analysis date, horizon, cash inclusion, and loss/drawdown threshold as needed.
@@ -145,16 +145,16 @@ Run from the download root:
 
 ```powershell
 # Online quotes and historical analysis
-.\windows\stockrug-cli-0.1.0-windows-x64.exe "C:\path\to\activity.csv" --out "C:\path\to\reports"
+.\windows\stockrug-cli-0.2.0-windows-x64.exe "C:\path\to\activity.csv" --out "C:\path\to\reports"
 
 # Offline accounting-only run
-.\windows\stockrug-cli-0.1.0-windows-x64.exe "C:\path\to\activity.csv" --offline --no-ai --out "C:\path\to\reports"
+.\windows\stockrug-cli-0.2.0-windows-x64.exe "C:\path\to\activity.csv" --offline --no-ai --out "C:\path\to\reports"
 
 # Offline analysis with explicitly supplied daily history
-.\windows\stockrug-cli-0.1.0-windows-x64.exe "C:\path\to\activity.csv" --offline --history "C:\path\to\history.csv" --out "C:\path\to\reports"
+.\windows\stockrug-cli-0.2.0-windows-x64.exe "C:\path\to\activity.csv" --offline --history "C:\path\to\history.csv" --out "C:\path\to\reports"
 
 # Inspect all supported options
-.\windows\stockrug-cli-0.1.0-windows-x64.exe --help
+.\windows\stockrug-cli-0.2.0-windows-x64.exe --help
 ```
 
 Options include `--sheet`, `--prices`, `--history`, `--save-history`, `--target`, `--date`, `--sims`, `--rf`, `--as-of`, `--include-cash`, `--loss-limit`, `--snapshot`, and `--exposures`.
