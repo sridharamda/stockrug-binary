@@ -56,6 +56,36 @@
       "signature_status": "NotSigned",
       "product_version": null,
       "pe_machine": "0x8664"
+    },
+    {
+      "path": "android/StockRug-0.2.0.apk",
+      "size_bytes": 92068046,
+      "sha256": "ab3c637a7acfb23298f6cbc83723cea732ad4cee2adf2b5d759deab46064781d",
+      "file_last_write_utc": null,
+      "architecture": null,
+      "signature_status": "NotCheckedOnThisHost",
+      "product_version": "0.2.0",
+      "pe_machine": null
+    },
+    {
+      "path": "macos/StockRug-0.2.0-macos-universal.dmg",
+      "size_bytes": 15420461,
+      "sha256": "2deaaeca128ff1cbaa20f3fdc14763280419f0bb1d1a6ce9153621df9a6b611b",
+      "file_last_write_utc": null,
+      "architecture": "universal",
+      "signature_status": "NotCheckedOnThisHost",
+      "product_version": "0.2.0",
+      "pe_machine": null
+    },
+    {
+      "path": "macos/stockrug-cli-0.2.0-macos-universal",
+      "size_bytes": 23306912,
+      "sha256": "16c0505acdd579ae8e71a6cdd1807ef99b93235d803878393f6ed24fe9c0fd47",
+      "file_last_write_utc": null,
+      "architecture": "universal",
+      "signature_status": "NotCheckedOnThisHost",
+      "product_version": "0.2.0",
+      "pe_machine": null
     }
   ]
 }

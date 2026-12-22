@@ -4,6 +4,20 @@ Compiled Stock Rug downloads and verification information. This repository conta
 
 Project version at packaging: **0.2.0**. Individual executable versions, when available, are recorded separately in the build metadata.
 
+Stock Rug is a local portfolio and Robinhood activity-analysis application for Windows, macOS, Android, and iOS. It provides FIFO tax-lot analysis, return and risk metrics, Monte Carlo projections, walk-forward forecasts, reconciliation checks, and Excel, HTML, or Markdown reports.
+
+Your brokerage exports remain local. Online market data can be fetched for analysis, but no brokerage login or API key is required.
+
+## Latest release: 0.2.0
+
+| Platform | Download |
+| --- | --- |
+| Windows desktop | [StockRug-0.2.0-windows-x64.exe](windows/StockRug-0.2.0-windows-x64.exe) |
+| Windows CLI | [stockrug-cli-0.2.0-windows-x64.exe](windows/stockrug-cli-0.2.0-windows-x64.exe) |
+| macOS desktop | [StockRug-0.2.0-macos-universal.dmg](macos/StockRug-0.2.0-macos-universal.dmg) |
+| macOS CLI | [stockrug-cli-0.2.0-macos-universal](macos/stockrug-cli-0.2.0-macos-universal) |
+| Android | [StockRug-0.2.0.apk](android/StockRug-0.2.0.apk) |
+
 ## Available downloads
 
 | Platform | Download | Status |
@@ -181,3 +195,31 @@ Exports, cached market data, and output files remain on disk until you remove th
 Distributed under the [Apache License, Version 2.0](LICENSE). Third-party components retain their respective licenses.
 
 Report issues through the Issues tab of this binary repository. Include the version, platform, steps, and error text, but do not attach private brokerage exports or credentials.
+
+## Frequently asked questions
+
+### Is my brokerage data uploaded?
+
+No. Accounting, analytics, simulations, forecasts, and report generation run locally. The app can fetch public ticker and market data from Yahoo Finance, but it does not require a brokerage password or API key.
+
+### Why does Windows show an unknown publisher warning?
+
+Some Windows builds are not yet signed with a publisher certificate. Verify the SHA-256 checksum, confirm you downloaded it from this repository, and only run it if you trust the source.
+
+### How do I update an Android APK?
+
+Install the new APK over the existing app when it uses the same Android signing key:
+
+```powershell
+adb install -r .\android\StockRug-0.2.0.apk
+```
+
+If Android reports `INSTALL_FAILED_UPDATE_INCOMPATIBLE`, uninstall the existing app before installation. This can remove local app data.
+
+### What formats are supported?
+
+Robinhood account activity exports in CSV and spreadsheet formats are supported. Reports can be exported as Excel, interactive HTML, and Markdown.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for release summaries.
