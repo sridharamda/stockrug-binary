@@ -1,3 +1,5 @@
 729a988043d33cc82f659bdae9a519da69fd4c1047d881774ac0bf6087bafd2d  android/StockRug-0.1.0.apk
 a698f4f7afbb32721ce1b310bbdc480320d07b0615b2871df80a276cc38d95fd  windows/StockRug-0.1.0-windows-x64.exe
+733398745c5abe25521c750806a5ecb0d946e3339b63084f22a5d0e79df416ed  windows/StockRug-0.2.0-windows-x64.exe
 9dcc4b982aa2ca302622d07f6a6c12322b5da3905655b7f53345ee7e1391c9ec  windows/stockrug-cli-0.1.0-windows-x64.exe
+f987a7f187ef9e31f2c39fcce5334513eb538d750b6bde8c91d76f3908072694  windows/stockrug-cli-0.2.0-windows-x64.exe
